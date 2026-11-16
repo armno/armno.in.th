@@ -39,4 +39,3 @@
 
 ## Security & Configuration Tips
 - Use `.env` for secrets; never commit secrets. Follow Node version in `.nvmrc`.
-- Netlify deploys from this repo; ensure production build works without local assumptions.
