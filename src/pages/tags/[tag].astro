@@ -25,7 +25,7 @@ const content = {
 };
 ---
 
-<PageLayout frontmatter={content} isPost={false} hasSearch={true} wide={true}>
+<PageLayout frontmatter={content} isPost={false} hasSearch={true} wide={true} noindex={true}>
   <SearchBox slot="search" />
 
   <PostArchive posts={posts} title={`#${tag}`} backHref="/blog" />

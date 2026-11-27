@@ -21,9 +21,10 @@ interface Props {
   isPost: boolean;
   hasSearch?: boolean;
   wide?: boolean;
+  noindex?: boolean;
 }
 
-const { frontmatter, isPost, hasSearch, wide = false } = Astro.props;
+const { frontmatter, isPost, hasSearch, wide = false, noindex = false } = Astro.props;
 const { title, description, thumbnail, language } = frontmatter;
 
 const TagName = isPost ? 'article' : 'main';
@@ -34,7 +35,7 @@ const mainClass = wide
 ---
 <html lang={language ? language : 'th'}>
 	<head>
-		<BaseHead {title} {description} {thumbnail} />
+		<BaseHead {title} {description} {thumbnail} {noindex} />
     <GlobalStyle />
 	</head>
 	<body class={`font-serif antialiased transition-colors ${bodyClass}`} data-pagefind-body={isPost || undefined} data-pagefind-ignore={isPost ? 'index' : 'all'}>

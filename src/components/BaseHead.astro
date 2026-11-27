@@ -3,10 +3,11 @@ export interface Props {
   title: string;
   description?: string;
   thumbnail?: string;
+  noindex?: boolean;
 }
 
-const { title, description, thumbnail } = Astro.props as Props;
-const canonicalURL = Astro.url;
+const { title, description, thumbnail, noindex } = Astro.props as Props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const defaultDescription = `I'm Armno - a Thai frontend developer at buzzwoo. Based in Chiang Mai. I write about what I've learned.`;
 ---
 
@@ -17,6 +18,8 @@ const defaultDescription = `I'm Armno - a Thai frontend developer at buzzwoo. Ba
 <meta name="description" content={description ? description : defaultDescription}>
 <meta name="author" content="Armno Prommarak">
 <meta name="theme-color" content="#0c120c">
+<link rel="canonical" href={canonicalURL}>
+{noindex && <meta name="robots" content="noindex">}
 
 <style>
   @font-face {
