@@ -13,7 +13,8 @@ import type { AstroUserConfig } from "astro";
 const config: AstroUserConfig = {
   site: "https://armno.in.th",
   integrations: [sitemap({ filter: (page) => !page.includes("/tags/") }), mdx(), react(), markdoc({
-    allowHTML: true
+    allowHTML: true,
+    typographer: true
   })],
   vite: {
     plugins: [tailwindcss()],

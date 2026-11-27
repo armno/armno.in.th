@@ -2,7 +2,7 @@
 import { config, fields, collection, singleton } from '@keystatic/core';
 import { block, wrapper } from '@keystatic/core/content-components'
 import VideoPlayer from '@components/VideoPlayer';
-import { Clapperboard, FileWarning, LayoutList } from 'lucide-react';
+import { Clapperboard, FileWarning, ImageIcon, LayoutList } from 'lucide-react';
 
 export default config({
   ui: {
@@ -30,6 +30,10 @@ export default config({
           }
       }),
         description: fields.text({ label: 'Description' }),
+        slug: fields.text({
+          label: 'URL slug (optional)',
+          description: 'Overrides the folder name in the post URL. Leave empty to use the folder name.'
+        }),
         language: fields.select({
           label: 'Language',
           defaultValue: 'en',
@@ -67,6 +71,20 @@ export default config({
                 title: fields.text({
                   label: 'Title'
                 }),
+              },
+            }),
+            picture: block({
+              label: 'Picture',
+              description: 'An image from public/images with an optional caption',
+              icon: <ImageIcon />,
+              schema: {
+                src: fields.text({ label: 'Source', description: 'Path under public, e.g. /images/post-slug/photo.jpg' }),
+                alt: fields.text({ label: 'Alt text' }),
+                caption: fields.text({ label: 'Caption' }),
+                width: fields.integer({ label: 'Width' }),
+                height: fields.integer({ label: 'Height' }),
+                full: fields.checkbox({ label: 'Full width', defaultValue: false }),
+                extraClass: fields.text({ label: 'Extra class' }),
               },
             }),
             video: block({
